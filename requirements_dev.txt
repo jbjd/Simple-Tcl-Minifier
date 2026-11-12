@@ -1,4 +1,4 @@
-clang-format>=23.1.0,<23.2.0
+clang-format~=23.1.0
 codespell==2.4.3
-ruff==0.17.3
+ruff==0.17.4
 setuptools>=83.0.0
