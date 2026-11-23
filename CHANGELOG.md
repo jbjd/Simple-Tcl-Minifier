@@ -1,7 +1,5 @@
 # Changelog
 
-## [Unreleased]
-
 ## [1.0.2] - 2026-08-12
 
 - [Fix] Remove memory leaks on failure cases

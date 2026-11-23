@@ -1,9 +1,6 @@
 name: Validate Code
 
 on:
-  pull_request:
-    branches:
-      - main
   workflow_dispatch:
     inputs:
       runs_on:
@@ -20,7 +17,7 @@ on:
 jobs:
   validate:
     name: Validate Code
-    runs-on: ${{ inputs.runs_on || 'ubuntu-latest' }} 
+    runs-on: ${{ inputs.runs_on || 'ubuntu-latest' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -31,7 +28,7 @@ jobs:
           python-version-file: "pyproject.toml"
 
       - name: Install Validate Dependencies
-        run: pip install -r requirements_dev.txt
+        run: pip install --group dev
 
       - name: Validate
         run: make validate
@@ -44,5 +41,5 @@ jobs:
       - name: Memory Leak Unit Tests
         if: ${{ inputs.run_memory_leak_test == true }}
         run: |
-          pip install -r requirements_memory_leak.txt
+          pip install --group memory-leak
           make test-memory-leak

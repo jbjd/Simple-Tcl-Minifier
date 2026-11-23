@@ -16,8 +16,7 @@ build-parse:
 test:
 	python -m unittest tests/test_parse.py
 
-override PYTHONUNBUFFERED=1
-export PYTHONUNBUFFERED
-
+test-memory-leak: export PYTHONUNBUFFERED=1
+test-memory-leak: export PYTHONMALLOC=malloc
 test-memory-leak:
 	python -m unittest tests/test_memory_leak.py

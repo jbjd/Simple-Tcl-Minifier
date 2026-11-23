@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=78.1.1"]
+requires = ["setuptools>=83.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -10,6 +10,21 @@ name            = "personal-simple-tcl-minifier"
 readme          = "README.md"
 requires-python = ">=3.12"
 dynamic         = ["version"]
+
+[dependency-groups]
+dev = [
+    "personal-testing-tools @ git+https://github.com/jbjd/Python-Testing-Tools@v1.0.0",
+    "clang-format~=23.1.0",
+    "codespell==2.4.3",
+    "ruff==0.17.6",
+]
+memory-leak = [
+    "psleak~=0.1.6",
+]
+all = [
+    {include-group = "dev"},
+    {include-group = "memory-leak"},
+]
 
 [tool.setuptools.packages.find]
 where = ["."]

@@ -1,12 +1,18 @@
 import unittest
 from tkinter import TclError, Tk
 
+from personal_testing_tools.tmp_file import (
+    TmpDir,
+    TmpFile,
+    TmpFileInDirInput,
+    TmpFileInput,
+)
+
 from personal_simple_tcl_minifier.parse import (
     tcl_minify,
     tcl_minify_file,
     tcl_minify_folder,
 )
-from tests.utils import TestFile, TmpTclFile, TmpTclFolder
 
 
 class ParseTests(unittest.TestCase):
@@ -139,18 +145,22 @@ append re \\\\}""".strip()
 
     def test_minify_file(self):
         # Ensure non-ascii handled in file name
-        with TmpTclFile(TestFile("三島", b" set   a   1", b"set a 1")) as tmp_file:
+        with TmpFile(TmpFileInput("三島", b" set   a   1", b"set a 1")) as tmp_file:
             tcl_minify_file(tmp_file)
 
     def test_minify_folder(self):
         starting_content: bytes = b" set   a   1"
         expected_content: bytes = b"set a 1"
 
-        file1 = TestFile("a.abc", starting_content, starting_content)
-        file2 = TestFile("tcl/tcl8.4/a.tcl", starting_content, expected_content)
-        file3 = TestFile("tk/a.tm", starting_content, expected_content)
+        file1 = TmpFileInDirInput("a.abc", starting_content, starting_content)
+        file2 = TmpFileInDirInput(
+            "a.tcl", starting_content, expected_content, rel_dir_path="tcl/tcl8.4"
+        )
+        file3 = TmpFileInDirInput(
+            "a.tm", starting_content, expected_content, rel_dir_path="tk"
+        )
 
-        with TmpTclFolder([file1, file2, file3]) as tmp_dir:
+        with TmpDir([file1, file2, file3]) as tmp_dir:
             tcl_minify_folder(tmp_dir)
 
     def test_minify_folder_does_not_exist(self):
