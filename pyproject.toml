@@ -13,7 +13,7 @@ dynamic         = ["version"]
 
 [dependency-groups]
 dev = [
-    "personal-testing-tools @ git+https://github.com/jbjd/Python-Testing-Tools@v1.0.0",
+    "personal-testing-tools @ git+https://github.com/jbjd/Python-Testing-Tools@v1.1.0",
     "clang-format~=23.1.0",
     "codespell==2.4.3",
     "ruff==0.17.6",
