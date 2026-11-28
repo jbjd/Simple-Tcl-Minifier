@@ -28,7 +28,7 @@ all = [
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["personal_simple_tcl_minifier*"]
+include = ["personal_simple_tcl_minifier/parse.pyi"]
 
 [tool.setuptools.dynamic]
 version = {file = "version.txt"}
