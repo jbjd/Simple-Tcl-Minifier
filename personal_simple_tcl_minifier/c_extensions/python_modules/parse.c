@@ -252,7 +252,7 @@ static inline int _tcl_minify_folder(const ptcl_char *search_path, size_t search
 
             const size_t folder_size = search_query_size - 1;
             const size_t path_size = folder_size + file_name_size;
-            ptcl_char *path = (char *)malloc((path_size + 1) * sizeof(char)); // TODO: this breaks MSVC
+            ptcl_char *path = (char *)malloc((path_size + 1) * sizeof(char));
 
             ptcl_memcpy(path, search_query, folder_size);
             ptcl_memcpy(path + folder_size, file_data.cFileName, file_name_size + 1);

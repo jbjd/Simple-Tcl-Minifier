@@ -1,6 +1,6 @@
 [build-system]
-build-backend = 'mesonpy'
-requires = ['meson-python']
+build-backend = "mesonpy"
+requires = ["meson-python"]
 
 [project]
 authors = [
@@ -31,4 +31,4 @@ all = [
 skip = "builddir"
 
 [tool.meson-python.args]
-install = ['--tags=runtime,python-runtime']
+install = ["--tags=runtime,python-runtime"]

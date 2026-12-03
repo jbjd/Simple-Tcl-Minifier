@@ -25,7 +25,7 @@ cc = meson.get_compiler('c')
 if not get_option('dist')
     add_project_arguments(cc.get_supported_arguments('-march=native'), language: 'c')
     add_project_arguments(cc.get_supported_arguments('-mtune=native'), language: 'c')
-    if not get_option('windows-force-utf16')
+    if not get_option('windows-force-utf16') and build_machine.kernel() == 'nt'
         res = run_command(py, ['-c', 'import ctypes; print(ctypes.windll.kernel32.GetACP() == 65001)'], check: true)
         if res.stdout().strip() == 'True'
             message('''
