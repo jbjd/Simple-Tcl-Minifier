@@ -54,7 +54,7 @@
 #define PyUnicode_PtclChar wchar_t *
 #endif
 
-static PyObject *Py_tcl_minify(PyObject *self, PyObject *arg) {
+static PyObject *Py_tcl_minify(PyObject *Py_UNUSED(self), PyObject *arg) {
     Py_ssize_t size;
     const char *source = PyUnicode_AsUTF8AndSize(arg, &size);
     if (unlikely(source == NULL)) {
@@ -126,13 +126,13 @@ static int _tcl_minify_file(const ptcl_char *path) {
     return 0;
 }
 
-static inline void _PyMem_Free_IfNeeded(PyUnicode_PtclChar path) {
+static inline void _PyMem_Free_IfNeeded([[maybe_unused]] PyUnicode_PtclChar path) {
 #ifndef PTCL_UTF8
     PyMem_Free(path);
 #endif
 }
 
-static PyObject *Py_tcl_minify_file(PyObject *self, PyObject *arg) {
+static PyObject *Py_tcl_minify_file(PyObject *Py_UNUSED(self), PyObject *arg) {
     PyUnicode_PtclChar path = PyUnicode_AsPtclChar(arg, NULL);
     if (unlikely(path == NULL)) {
         return NULL;
@@ -252,7 +252,7 @@ static inline int _tcl_minify_folder(const ptcl_char *search_path, size_t search
 
             const size_t folder_size = search_query_size - 1;
             const size_t path_size = folder_size + file_name_size;
-            ptcl_char path[path_size + 1];
+            ptcl_char *path = (char *)malloc((path_size + 1) * sizeof(char)); // TODO: this breaks MSVC
 
             ptcl_memcpy(path, search_query, folder_size);
             ptcl_memcpy(path + folder_size, file_data.cFileName, file_name_size + 1);
@@ -261,11 +261,13 @@ static inline int _tcl_minify_folder(const ptcl_char *search_path, size_t search
                 folders_to_visit_stack = ReverseLinkedList_append(folders_to_visit_stack, path, path_size);
             } else if (_has_tcl_file_ext(file_data.cFileName, file_name_size)) {
                 if (_tcl_minify_file(path)) {
+                    free(path);
                     free(search_query);
                     ReverseLinkedList_clear(folders_to_visit_stack);
                     return 2;
                 }
             }
+            free(path);
         } while (ptcl_FindNextFile(folder_reader, &file_data));
 
 #else
@@ -277,7 +279,7 @@ static inline int _tcl_minify_folder(const ptcl_char *search_path, size_t search
             }
 
             const size_t path_size = search_query_size + file_name_size;
-            ptcl_char path[path_size + 1];
+            ptcl_char *path = (char *)malloc((path_size + 1) * sizeof(char));
 
             ptcl_memcpy(path, search_query, search_query_size);
             ptcl_memcpy(path + search_query_size, dp->d_name, file_name_size + 1);
@@ -286,11 +288,13 @@ static inline int _tcl_minify_folder(const ptcl_char *search_path, size_t search
                 folders_to_visit_stack = ReverseLinkedList_append(folders_to_visit_stack, path, path_size);
             } else if (_has_tcl_file_ext(dp->d_name, file_name_size)) {
                 if (_tcl_minify_file(path)) {
+                    free(path);
                     free(search_query);
                     ReverseLinkedList_clear(folders_to_visit_stack);
                     return 2;
                 }
             }
+            free(path);
         }
 
 #endif
@@ -301,7 +305,7 @@ static inline int _tcl_minify_folder(const ptcl_char *search_path, size_t search
     return 0;
 }
 
-static PyObject *Py_tcl_minify_folder(PyObject *self, PyObject *arg) {
+static PyObject *Py_tcl_minify_folder(PyObject *Py_UNUSED(self), PyObject *arg) {
     Py_ssize_t path_size;
     PyUnicode_PtclChar path = PyUnicode_AsPtclChar(arg, &path_size);
     if (unlikely(path == NULL)) {
@@ -326,6 +330,11 @@ static int parse_exec(PyObject *Py_UNUSED(module)) {
     return 0;
 }
 
+#if defined(__GNUC__) || defined(__clang__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wpedantic"
+#endif
+
 static PyModuleDef_Slot parse_slots[] = {
     {Py_mod_exec, parse_exec},
     {Py_mod_multiple_interpreters, Py_MOD_PER_INTERPRETER_GIL_SUPPORTED},
@@ -334,6 +343,10 @@ static PyModuleDef_Slot parse_slots[] = {
 #endif
     {0, NULL},
 };
+
+#if defined(__GNUC__) || defined(__clang__)
+#pragma GCC diagnostic pop
+#endif
 
 static struct PyModuleDef parse_module = {
     PyModuleDef_HEAD_INIT,

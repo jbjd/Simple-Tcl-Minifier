@@ -1,7 +1,10 @@
 project(
   'personal_simple_tcl_minifier',
   'c',
+  meson_version: '>=1.1.0,<2',  # Sync with pyproject.toml
   default_options: [
+    'c_std=c23',
+    'warning_level=3',
     'buildtype=release',
     'b_lto=true',
     'b_ndebug=if-release'
@@ -17,14 +20,6 @@ python_version = py.language_version()
 if python_version.version_compare(f'<@min_python_version@')
   error(f'Python version @python_version@ is below supported minimum: @min_python_version@')
 endif
-
-py.install_sources(
-  [
-    'personal_simple_tcl_minifier/__init__.py',
-    'personal_simple_tcl_minifier/parse.pyi',
-  ],
-  subdir: 'personal_simple_tcl_minifier',
-)
 
 cc = meson.get_compiler('c')
 if not get_option('dist')
@@ -42,6 +37,14 @@ WARNING: Will compile using UTF-8 file paths since it seems UTF-8 support is ena
         endif
     endif
 endif
+
+py.install_sources(
+  [
+    'personal_simple_tcl_minifier/__init__.py',
+    'personal_simple_tcl_minifier/parse.pyi',
+  ],
+  subdir: 'personal_simple_tcl_minifier',
+)
 
 py.extension_module(
     'parse',

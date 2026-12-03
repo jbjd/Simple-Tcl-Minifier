@@ -10,8 +10,16 @@ validate:
 	clang-format -n -Werror $(C_AND_H_FILES)
 	codespell .
 
+ifeq ($(OS),Windows_NT)
+override EXT = .pyd
+else
+override EXT = .so
+endif
+
 build-parse:
-	python setup.py build_ext --inplace
+	meson setup builddir
+	meson compile -C builddir
+	python -c "import glob;from shutil import copy; f=glob.glob('./builddir/parse.*$(EXT)')[0]; copy(f, './personal_simple_tcl_minifier')"
 
 test:
 	python -m unittest tests/test_parse.py

@@ -16,6 +16,7 @@ dev = [
     "personal-testing-tools @ git+https://github.com/jbjd/Python-Testing-Tools@v1.1.0",
     "clang-format~=23.1.0",
     "codespell==2.4.3",
+    "meson>=1.1,<2",
     "ruff==0.17.6",
 ]
 memory-leak = [
@@ -25,6 +26,9 @@ all = [
     {include-group = "dev"},
     {include-group = "memory-leak"},
 ]
+
+[tool.codespell]
+skip = "builddir"
 
 [tool.meson-python.args]
 install = ['--tags=runtime,python-runtime']
