@@ -1,0 +1,11 @@
+option('dist',
+  type: 'boolean',
+  value: false,
+  description: 'Disables native optimizations like -march=native'
+)
+
+option('windows-force-utf16',
+  type: 'boolean',
+  value: false,
+  description: 'On windows, force UTF-16 even if current env supports UTF-8'
+)

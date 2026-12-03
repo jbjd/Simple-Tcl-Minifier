@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.0] - 2026-12-02
+
+- [Improvement] Change build system to meson, many more compilers supported
+
 ## [1.0.2] - 2026-08-12
 
 - [Fix] Remove memory leaks on failure cases

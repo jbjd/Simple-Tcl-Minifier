@@ -1,6 +1,6 @@
 [build-system]
-requires = ["setuptools>=83.0.0"]
-build-backend = "setuptools.build_meta"
+build-backend = "mesonpy"
+requires = ["meson-python"]
 
 [project]
 authors = [
@@ -16,6 +16,7 @@ dev = [
     "personal-testing-tools @ git+https://github.com/jbjd/Python-Testing-Tools@v1.1.0",
     "clang-format~=23.1.0",
     "codespell==2.4.3",
+    "meson>=1.1,<2",
     "ruff==0.17.6",
 ]
 memory-leak = [
@@ -26,9 +27,8 @@ all = [
     {include-group = "memory-leak"},
 ]
 
-[tool.setuptools.packages.find]
-where = ["."]
-include = ["personal_simple_tcl_minifier/parse.pyi"]
+[tool.codespell]
+skip = "builddir"
 
-[tool.setuptools.dynamic]
-version = {file = "version.txt"}
+[tool.meson-python.args]
+install = ["--tags=runtime,python-runtime"]
