@@ -6,3 +6,5 @@ CompileFlags:
     - "-IC:/Users/<you>/AppData/Local/Programs/Python/Python312/include"
     - "-IC:/msys64/ucrt64/include"
     - "-IC:/Python/Simple-Tcl-Minifier/personal_simple_tcl_minifier/c_extensions"
+InlayHints:
+  Enabled: No

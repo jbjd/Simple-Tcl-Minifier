@@ -1,0 +1,25 @@
+{
+    "python.testing.unittestArgs": [
+        "-s",
+        "./tests",
+        "-p",
+        "test_*.py"
+    ],
+    "python.testing.pytestEnabled": false,
+    "python.testing.unittestEnabled": true,
+    "files.watcherExclude": {
+        ".git/objects": true,
+        ".git/subtree-cache": true,
+        ".*_cache": true,
+        "**/__pycache__": true
+    },
+    "files.exclude": {
+        "**/__pycache__": true
+    },
+    "search.exclude": {
+        ".*_cache": true
+    },
+    "clangd.arguments": [
+        "--query-driver=C:/msys64/ucrt64/bin/gcc.exe"
+    ]
+}
