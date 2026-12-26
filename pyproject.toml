@@ -3,13 +3,11 @@ build-backend = "mesonpy"
 requires = ["meson-python"]
 
 [project]
-authors = [
-    {name = "James Demetris"},
-]
-name            = "personal-simple-tcl-minifier"
-readme          = "README.md"
+authors = [{ name = "James Demetris" }]
+name = "personal-simple-tcl-minifier"
+readme = "README.md"
 requires-python = ">=3.12"
-dynamic         = ["version"]
+dynamic = ["version"]
 
 [dependency-groups]
 dev = [
@@ -17,15 +15,10 @@ dev = [
     "clang-format~=23.1.0",
     "codespell==2.4.3",
     "meson>=1.1,<2",
-    "ruff==0.17.6",
+    "ruff==0.17.8",
 ]
-memory-leak = [
-    "psleak~=0.1.6",
-]
-all = [
-    {include-group = "dev"},
-    {include-group = "memory-leak"},
-]
+memory-leak = ["psleak~=0.1.6"]
+all = [{ include-group = "dev" }, { include-group = "memory-leak" }]
 
 [tool.codespell]
 skip = "builddir"
