@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.1] - 2026-12-25
+
+- [Fix] Incorrect sizeof/cast in UTF-16 windows mode
+
 ## [1.1.0] - 2026-12-02
 
 - [Improvement] Change build system to meson, many more compilers supported

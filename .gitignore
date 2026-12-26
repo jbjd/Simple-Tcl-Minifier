@@ -12,6 +12,8 @@ builddir/
 .venv
 .coverage
 
+/.clangd
+
 *.pyd
 *.ipynb
 test.py
